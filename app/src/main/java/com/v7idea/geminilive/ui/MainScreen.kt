@@ -303,7 +303,7 @@ private fun SettingsCard(
                 enabled = enabled,
                 singleLine = true,
                 label = { Text("Gemini API Key（自備 Key，自動儲存於本機）") },
-                placeholder = { Text("貼上 AIzaSy... 開頭的 API Key") },
+                placeholder = { Text("貼上 Google AI Studio 產生的 API Key") },
                 visualTransformation = if (showApiKey) {
                     VisualTransformation.None
                 } else {

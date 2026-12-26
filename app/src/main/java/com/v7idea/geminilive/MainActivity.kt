@@ -1,5 +1,6 @@
 package com.v7idea.geminilive
 
+import android.media.AudioManager
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -24,12 +25,14 @@ class MainActivity : ComponentActivity() {
         setContent {
             val uiState by viewModel.uiState.collectAsState()
 
-            // 對話進行期間保持螢幕常亮，避免鎖屏中斷前鏡頭與語音串流
+            // 對話進行期間保持螢幕常亮，並將實體音量鍵綁定至語音通話聲道方便隨時調整音量
             LaunchedEffect(uiState.isSessionStarted) {
                 if (uiState.isSessionStarted) {
                     window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    volumeControlStream = AudioManager.STREAM_VOICE_CALL
                 } else {
                     window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    volumeControlStream = AudioManager.USE_DEFAULT_STREAM_TYPE
                 }
             }
 
